@@ -1,0 +1,8 @@
+{
+  "scope": "只支持 HTML 文本节点中的变量替换。拒绝模板中的标签和缺失变量，不支持属性、脚本和 URL 上下文。",
+  "domain": "8 种输入与 0 到 7 字节输出预算。",
+  "mutant": [
+    "    if tmp.len > limit { return false; }",
+    "    if tmp.len >= limit { return false; }"
+  ]
+}
