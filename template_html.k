@@ -2,7 +2,7 @@ namespace template_html;
 
 import std;
 
-fn escape(s: const u8[:], out: u8[>..]&) {
+inline fn escape(s: const u8[:], out: u8[>..]&) {
     for c in s { if c == '&' { out.append("&amp;"); } else if c == '<' { out.append("&lt;"); }
         else if c == '>' { out.append("&gt;"); } else if c == 34 { out.append("&quot;"); }
         else if c == 39 { out.append("&#39;"); } else { out.push(c); } }
