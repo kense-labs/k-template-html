@@ -1,6 +1,6 @@
 package {
     name = "template_html"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0362 K 上下文转义模板 (数据格式与安全 / 模板与生成)"

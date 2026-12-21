@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-只支持 HTML 文本节点中的变量替换。拒绝模板中的标签和缺失变量，不支持属性、脚本和 URL 上下文。
+支持上下文感知的 HTML 模板转义：`render_safe`（纯文本节点安全渲染）、`render_html`（HTML 文本/属性/URL 上下文自动转义），以及 `escape`、`escape_attr`、`escape_js_string` 和 `is_safe_url`。
 
 ## 架构设计
 

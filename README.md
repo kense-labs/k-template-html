@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-只支持 HTML 文本节点中的变量替换。拒绝模板中的标签和缺失变量，不支持属性、脚本和 URL 上下文。
+Context-aware HTML template escaping: `render_safe` for tag-free text templates, `render_html` for HTML templates with text/attribute/URL context escaping, plus `escape`, `escape_attr`, `escape_js_string`, and `is_safe_url`.
 
 ## Architecture
 

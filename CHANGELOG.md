@@ -2,6 +2,15 @@
 
 All notable changes to `k-template-html` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added context-aware HTML rendering (`render_html`) with attribute and `href`/`src` URL safety validation.
+- Added `escape_attr`, `escape_js_string`, and `is_safe_url`.
+
+### Changed
+- Optimized `escape` with chunked slice appends and eliminated temporary buffer allocation in `render_safe`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

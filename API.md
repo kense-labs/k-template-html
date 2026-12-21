@@ -3,8 +3,12 @@
 建议导入名为 `template_html`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-render_safe(input, options) -> Result
-html_diagnostic(error) -> Diagnostic
+escape(s: const u8[:], out: u8[>..]&)
+escape_attr(s: const u8[:], out: u8[>..]&)
+escape_js_string(s: const u8[:], out: u8[>..]&)
+is_safe_url(url: const u8[:]) -> bool
+render_safe(source: const u8[:], names: const u8[:][:], values: const u8[:][:], limit: i64, out: u8[>..]&) -> bool
+render_html(source: const u8[:], names: const u8[:][:], values: const u8[:][:], limit: i64, out: u8[>..]&) -> bool
 ```
 
 | 契约 | 含义 |
