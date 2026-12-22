@@ -1,17 +1,17 @@
 ---- MODULE Contract ----
-\* sync: 9d6f854261aadabfefa059ea4afe7417d2d96325
+\* sync: 6728cac50f91c89abaac9b3de354e75ec0407536
 EXTENDS Naturals
 CONSTANT Cases
-\* anchor sample: verification/model.k:5@9d6f854
-\* anchor accepted: verification/model.k:5@9d6f854
-\* anchor post: verification/model.k:5@9d6f854
+\* anchor sample: verification/model.k:5@6728cac
+\* anchor accepted: verification/model.k:5@6728cac
+\* anchor post: verification/model.k:5@6728cac
 VARIABLES sample, accepted, post
 vars == <<sample, accepted, post>>
-Expected == {1,9,12,17,20,23,25,28,31,33,34,36,39,40,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64}
-Observed == {1,9,12,17,20,23,25,28,31,33,34,36,39,40,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64}
-PostOK == {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64}
+Expected == {1,9,12,17,20,23,25,28,31,33,34,36,39,40,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,67}
+Observed == {1,9,12,17,20,23,25,28,31,33,34,36,39,40,41,42,43,44,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,67}
+PostOK == {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67}
 Init == /\ sample = 0 /\ accepted = FALSE /\ post = TRUE
-\* anchor Evaluate: verification/model.k:5@9d6f854
+\* anchor Evaluate: verification/model.k:5@6728cac
 Evaluate == /\ sample = 0
             /\ \E i \in 1..Cases :
                 /\ sample' = i

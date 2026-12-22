@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `9d6f854261aadabfefa059ea4afe7417d2d96325`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6728cac50f91c89abaac9b3de354e75ec0407536`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为只支持 HTML 文本节点中的变量替换。拒绝模板中的标签和缺失变量，不支持属性、脚本和 URL 上下文。
-- [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 37 个，为假的有 27 个。
+- [独立判据及枚举](model.k) 生成 67 个观察值，期望为真的有 39 个，为假的有 28 个。
 - 输入边界为8 种输入与 0 到 7 字节输出预算。
-- 契约文件 SHA-256 为 `66d742dcc8c7fdf893107284e9351a85d5c93a801a1885857ab26ed5be63bc20`。
+- 契约文件 SHA-256 为 `c7fe438ee124fd5a1942653021a7b4ca1b3d2969222e99c660064c7c4ebfbceb`。
 
 ## 结果
 
 ```text
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
+states: 133 generated, 67 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=66 Evaluate=66
 VERDICT: PASS
-states: 129 generated, 65 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=64 Evaluate=64
+states: 135 generated, 68 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=67 Evaluate=67
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if tmp.len > limit { return false; }` 改为 `    if tmp.len >= limit { return false; }` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if out.len - orig_len > limit { out.resize(orig_len); return false; }` 改为 `if out.len - orig_len >= limit { out.resize(orig_len); return false; }` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
