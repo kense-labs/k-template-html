@@ -2,7 +2,14 @@
   "scope": "只支持 HTML 文本节点中的变量替换。拒绝模板中的标签和缺失变量，不支持属性、脚本和 URL 上下文。",
   "domain": "8 种输入与 0 到 7 字节输出预算。",
   "mutant": [
-    "    if tmp.len > limit { return false; }",
-    "    if tmp.len >= limit { return false; }"
-  ]
+    "if out.len - orig_len > limit { out.resize(orig_len); return false; }",
+    "if out.len - orig_len >= limit { out.resize(orig_len); return false; }"
+  ],
+  "verifiedBounds": {
+    "full": 67,
+    "prefix": 66,
+    "previousFull": 64,
+    "previousSource": "9d6f854261aadabfefa059ea4afe7417d2d96325",
+    "preservedRowsSha256": "ebf297be27b075ae686dc368be2ce6690b77c8680149b29d566ccc44022d2ea9"
+  }
 }
